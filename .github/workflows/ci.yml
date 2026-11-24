@@ -43,7 +43,17 @@ jobs:
         run: chmod +x gradlew
       - name: Build and test application
         run: ./gradlew build
+
       - name: Run tests
         run: ./gradlew test
       - name: Build application
         run: ./gradlew build -x test
+
+      - name: Run tests
+        run: npm test -- --run
+
+      - name: Build Docker image
+        run: docker build -t book-backend:latest .
+    permissions:
+      contents: read
+      packages: write
