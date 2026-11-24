@@ -1,4 +1,4 @@
 package com.example.ericsimpleservice.dto;
 
-public record LoginResponse(String username, String password) {
+public record LoginResponse(String message, String username, String token, String tokenType) {
 }

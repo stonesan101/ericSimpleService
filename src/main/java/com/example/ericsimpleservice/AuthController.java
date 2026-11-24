@@ -3,6 +3,7 @@ package com.example.ericsimpleservice;
 
 import com.example.ericsimpleservice.dto.LoginRequest;
 import com.example.ericsimpleservice.dto.LoginResponse;
+import com.example.ericsimpleservice.security.JwtService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.authentication.AuthenticationManager;
@@ -19,9 +20,11 @@ import org.springframework.web.bind.annotation.RestController;
 public class AuthController {
 
     private final AuthenticationManager authenticationManager;
+    private final JwtService jwtService;
 
-    public AuthController(AuthenticationManager authenticationManager) {
+    public AuthController(AuthenticationManager authenticationManager, JwtService jwtService) {
         this.authenticationManager = authenticationManager;
+        this.jwtService = jwtService;
     }
 
     @PostMapping("/login")
@@ -34,7 +37,9 @@ public class AuthController {
                     )
             );
 
-            return ResponseEntity.ok(new LoginResponse("Login successful", authentication.getName()));
+            String token = jwtService.generateToken(authentication);
+
+            return ResponseEntity.ok(new LoginResponse("Login successful", authentication.getName(), token, "Bearer"));
         } catch(AuthenticationException ex){
             return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body("Invalid username or password");
         }
