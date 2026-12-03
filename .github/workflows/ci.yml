@@ -5,7 +5,9 @@ on:
     branches: [master]
   pull_request:
     branches: [master]
-
+permissions:
+  contents: read
+  packages: write
 
 jobs:
   build:
@@ -54,6 +56,4 @@ jobs:
 
       - name: Build Docker image
         run: docker build -t book-backend:latest .
-    permissions:
-      contents: read
-      packages: write
+
