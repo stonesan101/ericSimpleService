@@ -1,10 +1,10 @@
 name: Backend CI
-
 on:
   push:
     branches: [master]
   pull_request:
     branches: [master]
+
 permissions:
   contents: read
   packages: write
@@ -28,32 +28,40 @@ jobs:
           --health-interval=10s
           --health-timeout=5s
           --health-retries=5
-      
-    
 
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+
       - name: Set up Java
         uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: "17"
+
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
+
       - name: Grant permission to Gradle Wrapper
         run: chmod +x gradlew
-      - name: Build and test application
-        run: ./gradlew build
 
-      - name: Run tests
+      - name: Run Tests
         run: ./gradlew test
+
       - name: Build application
         run: ./gradlew build -x test
 
-      - name: Run tests
-        run: npm test -- --run
+      - name: Login to GitHub Container Registry
+        if: github.event_name == 'push'
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{github.actor}}
+          password: ${{secrets.GITHUB_TOKEN}}
 
       - name: Build Docker image
-        run: docker build -t book-backend:latest .
+        run: docker build -t ghcr.io/stonesan101/ericSimpleService:latest .
 
+      - name: Push Docker Image
+        if: github.event_name == 'push'
+        run: docker push ghcr.io/stonesan101/ericSimpleService:latest
