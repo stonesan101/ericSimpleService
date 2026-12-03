@@ -31,16 +31,12 @@ public class AuthController {
     public ResponseEntity<?> login(@RequestBody LoginRequest request) {
         try {
             Authentication authentication = authenticationManager.authenticate(
-                    new UsernamePasswordAuthenticationToken(
-                            request.username(),
-                            request.password()
-                    )
-            );
+                    new UsernamePasswordAuthenticationToken(request.username(), request.password()));
 
             String token = jwtService.generateToken(authentication);
 
             return ResponseEntity.ok(new LoginResponse("Login successful", authentication.getName(), token, "Bearer"));
-        } catch(AuthenticationException ex){
+        } catch (AuthenticationException ex) {
             return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body("Invalid username or password");
         }
     }
