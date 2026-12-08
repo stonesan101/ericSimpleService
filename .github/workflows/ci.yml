@@ -63,8 +63,8 @@ jobs:
           password: ${{secrets.GITHUB_TOKEN}}
 
       - name: Build Docker image
-        run: docker build -t ghcr.io/stonesan101/ericSimpleService:latest .
+        run: docker build -t ghcr.io/stonesan101/ericsimpleservice:latest .
 
       - name: Push Docker Image
         if: github.event_name == 'push'
-        run: docker push ghcr.io/stonesan101/ericSimpleService:latest
+        run: docker push ghcr.io/stonesan101/ericsimpleservice:latest
