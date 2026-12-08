@@ -48,6 +48,8 @@ jobs:
 
       - name: Run Tests
         run: ./gradlew test
+        env:
+          JWT_SECRET: ${{ secrets.JWT_SECRET }}
 
       - name: Build application
         run: ./gradlew build -x test
